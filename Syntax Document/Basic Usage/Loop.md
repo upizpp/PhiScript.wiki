@@ -119,3 +119,17 @@ for (var i = 0; i < 10; i += 1){
 //1
 //3
 ```
+
+You can also tag the loop like this:
+```phi
+import io;
+
+// the while loop is the same as for.
+for: outer_loop (var i = 0; i < 10; i += 1){
+    for (var j = 0; j < 10; j += 1){
+        io.print(j);
+        if (j == 5 && i == 5)
+            break outer_loop;
+    }
+}
+```

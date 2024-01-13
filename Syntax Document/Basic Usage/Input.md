@@ -27,12 +27,16 @@ var x = io.get_number(<prompt>, <output after input a invalid number>);
 `io.get_number()` is similar to this Python code:
 
 ```python
-while(True):
-    try:
-        x = int(input("<prompt>"))
-        break
-    except ValueError:
-        print("<output after input a invalid number>")
+def get_number(input_tip, bad_value, white_list):
+    while(True):
+        try:
+            s = input(input_tip)
+            if s in white_list:
+                break
+            x = int(s)
+            break
+        except ValueError:
+            print(bad_value)
 ```
 
 ## Example of `io.get_number()`
